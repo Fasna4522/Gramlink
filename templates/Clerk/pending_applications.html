@@ -1,0 +1,48 @@
+{% extends "Clerk/indexclerk.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Application</th>
+      <th scope="col">Username&nbsp;</th>
+      <th scope="col">User proof&nbsp;</th>
+      <th scope="col">Ward No.&nbsp;</th>
+      <th scope="col">Address&nbsp;</th>
+      <th scope="col">Email&nbsp;</th>
+      <th scope="col">Phone No.&nbsp;&nbsp;</th>
+
+      <th scope="col">Status</th>
+      <th scope="col">Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th scope="col">Approve/Reject</th>
+    </tr>
+    {% for v in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ v.SERVICE.servicenames }}</td>
+      <td>{{ v.USER.name }}</td>
+        <td><img src="{{ v.USER.proof }}" width="100" height="100"></td>
+      <td>{{ v.USER.wardno }}</td>
+      <td>{{v.USER.place}},{{ v.USER.housename }},{{ v.USER.postoffice }},{{ v.USER.pincode }}</td>
+      <td>{{ v.USER.email }}</td>
+      <td>{{ v.USER.phno }}</td>
+
+      <td>{{ v.status }}</td>
+      <td>{{ v.date }}</td>
+      <td><p><a href="/approve_app/{{ v.id }}#home" class="btn btn-info" onclick="return confirm('Are you sure?')">Approve</a></p>
+        <p><a href="/send_reason_clerk/{{ v.id }}#home" class="btn btn-danger"  onclick="return confirm('Are you sure?')" >Reject</a></p></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

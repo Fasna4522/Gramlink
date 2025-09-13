@@ -1,0 +1,43 @@
+{% extends "admin/index.html"%}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Service Name</th>
+      <th scope="col">Service Information</th>
+      <th scope="col">Validity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th scope="col">Verification Type&nbsp;</th>
+      <th scope="col">Application Form&nbsp;</th>
+		<th scope="col">Edit/Delete</th>
+{#		<th scope="col">Add/View Proof</th>#}
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.servicenames }}</td>
+      <td>&nbsp;{{ i.serviceinfo }}</td>
+      <td>&nbsp;{{ i.validity }}</td>
+      <td>&nbsp;{{ i.verificationtype }}</td>
+      <td><a href="{{ i.application_form}}"style="border-bottom: solid">View</a></td>
+{#      <td><a href="{{ i.id }}#home"></a></td>#}
+
+		 <td><p><a href="/edit_service/{{ i.id }}#home"  class="btn btn-info" style="width: 90%">Edit</a></p>
+	     <p><a href="/delete_service/{{ i.id }}"  onclick="return confirm('Are you sure?')" class="btn btn-danger" style="width: 90%">Delete</a></p></td>
+{#		<td><a href="/add_proof/{{ i.id }}#home" class="btn btn-outline-primary">ADD Proof</a><br><br>#}
+{#        <a href="/view_proof/{{ i.id }}#home" class="btn btn-outline-primary">View proof</a> </td>#}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

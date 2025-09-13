@@ -1,0 +1,41 @@
+{% extends "admin/index.html"%}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO&nbsp;</th>
+      <th scope="col">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th scope="col">Aadhaar No.&nbsp;</th>
+      <th scope="col">Place&nbsp;</th>
+      <th scope="col">Phone No.&nbsp;</th>
+      <th scope="col">Email&nbsp;</th>
+      <th scope="col">Image</th>
+		<th scope="col">Edit/Delete</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.name }}</td>
+      <td>&nbsp;{{ i.aadharno }}</td>
+      <td>&nbsp;{{ i.place }}</td>
+      <td>&nbsp;{{ i.phno }}</td>
+      <td>&nbsp;{{ i.email }}</td>
+      <td>&nbsp;<img src="{{ i.image }}" width="100" height="100"></td>
+		<td><p><a href="/edit_worker/{{ i.id }}#home" class="btn btn-info" style="width: 90%">Edit</a></p>
+        <p><a href="/delete_worker/{{ i.LOGIN.id }}" onclick="return confirm('Are you sure?')" class="btn btn-danger" style="width: 90%">Delete</a></p></td>
+	
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

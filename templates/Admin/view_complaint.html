@@ -1,0 +1,42 @@
+{% extends "admin/index.html"%}
+{% block body %}
+
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Username</th>
+      <th scope="col">Phone No.</th>
+      <th scope="col">Complaints&nbsp;</th>
+      <th scope="col">Complaint Date</th>
+      <th scope="col">Reply</th>
+      <th scope="col">Reply Date</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+        <td>{{ i.USER.name }}</td>
+        <td>{{ i.USER.phno }}</td>
+      <td>&nbsp;{{ i.complaint }}</td>
+      <td>&nbsp;{{ i.complaintdate }}</td>
+{#        {% if i.reply == 'pending' %}#}
+      <td><p><a href="/send_reply/{{ i.id }}#home"  class="btn btn-info">Send reply</a></p></td>
+{#        {% else %}#}
+{#     <td>&nbsp;{{ i.reply }}</td>#}
+      <td>&nbsp;{{ i.replydate }}</td>
+{#        {% endif %}#}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

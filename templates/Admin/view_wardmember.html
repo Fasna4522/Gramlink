@@ -1,0 +1,44 @@
+{% extends "admin/index.html"%}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Name&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th scope="col">Aadhaar No&nbsp;</th>
+      <th scope="col">Place&nbsp;&nbsp;</th>
+      <th scope="col">Ward No.</th>
+      <th scope="col">Phone No.</th>
+      <th scope="col">Year</th>
+      <th scope="col">Landmark&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th scope="col">Email&nbsp;</th>
+		<th scope="col">Edit/Delete</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.name }}</td>
+      <td>&nbsp;{{ i.aadharno }}</td>
+      <td>&nbsp;{{ i.place }}</td>
+      <td> {{ i.wardno }}</td>
+      <td>&nbsp;{{ i.phno }}</td>
+      <td>&nbsp;{{ i.year }}</td>
+      <td>&nbsp;{{ i.landmark }}</td>
+      <td>&nbsp;{{ i.email }}</td>
+		<td><p><a href="/edit_wardmember/{{ i.id }}#home"  class="btn btn-info" style="width: 90%">Edit</a></p>
+	    <p><a href="/delete_wardmember/{{ i.LOGIN.id }}#home"  onclick="return confirm('Are you sure?')" class="btn btn-danger" style="width: 90%">Delete</a></p></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "President_Secretary/indexps.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1"  class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">&nbsp;&nbsp;Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+        <th scope="col">Application</th>
+      <th scope="col">Username</th>
+      <th scope="col">User proof</th>
+      <th scope="col">Aadhar No.</th>
+      <th scope="col">Phone No.</th>
+      <th scope="col">Ward No.</th>
+      <th scope="col">File&nbsp;</th>
+      <th scope="col">Validity from Date&nbsp;</th>
+      <th scope="col">Validity to Date&nbsp;</th>
+      <th scope="col">Status</th>
+		<th scope="col">Approve/Reject</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.date }}</td>
+        <td>{{ i.SERVICE.servicenames }}</td>
+      <td>{{ i.USER.name }}</td>
+       <td><img src="{{ i.USER.proof }}" width="100" height="100"></td>
+      <td>{{ i.USER.aadharno }}</td>
+      <td>{{ i.USER.phno}}</td>
+      <td>{{ i.USER.wardno }}</td>
+      <td>&nbsp;<a href="{{ i.file }}#home"  class="btn btn-info">File</a></td>
+      <td>&nbsp;{{ i.validityfromdate }}</td>
+      <td>&nbsp;{{ i.validitytodate }}</td>
+      <td>&nbsp;{{ i.status }}</td>
+		<td><p><a href="/approve_app2/{{ i.id }}#home"  onclick="return confirm('Are you sure?')" class="btn btn-info">Approve</a></p>
+	    <p><a href="/send_reason_secretary/{{ i.id }}#home" onclick="return confirm('Are you sure?')" class="btn btn-danger" >Reject</a></p></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

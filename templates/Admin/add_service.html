@@ -1,0 +1,80 @@
+{% extends "admin/index.html"%}
+{% block body %}
+
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+<style type="text/css">
+.vvv {
+}
+</style>
+</head>
+
+<body><form method="post" action="/addservice_post" enctype="multipart/form-data">
+    {% csrf_token %}
+ <table width="200" border="1"  class="table table-hover" onsubmit="validate()">
+  <tbody>
+    <tr>
+      <th scope="row">Service Name:<br>
+        </th>
+<td>
+  <input type="text" name="textfield" id="textfield" class="form-control" required></td>
+    </tr>
+    <tr>
+      <th scope="row">Service Information:</th>
+      <td>
+        <textarea name="textarea" id="textarea" class="form-control" required></textarea></td>
+    </tr>
+    <tr>
+      <th scope="row">Validity:</th>
+      <td>
+        <select name="select1" id="select1" class="form-control">
+        <option>1 month</option>
+			<option>3 month</option>
+			<option>6 month</option>
+			<option>1 year</option>
+			<option>Lifelong</option>
+		  </select>        &nbsp;<strong></strong></td>
+    </tr>
+    <tr>
+      <th scope="row">Verification Type:&nbsp;</th>
+      <td>
+        <select name="select" id="select" class="form-control">
+        <option>Clerk</option>
+			<option>Ward member</option>
+			<option>Secretary</option>
+		  </select>        &nbsp;<strong></strong></td>
+    </tr>
+     <tr>
+      <th scope="row">Application form:</th>
+      <td>
+        <input type="file" name="application" id="fileField"  class="form-control" required></td>
+    </tr>
+    <tr>
+     
+        <td colspan= "2"><div align=center><input type="submit" value="Add" name="add" class="btn btn-info"></div>
+       </td>
+    </tr>
+  </tbody>
+</table>
+
+     <script>
+        function validate()
+  {
+      var nam=document.getElementById("textfield").value;
+
+   var letters = /^[A-Za-z ]+$/;
+   if(!nam.match(letters))
+     {
+      alert("Name should contain only alphabets and spaces");
+     return false;
+     }
+   return true;
+  }
+    </script>
+</form>
+</body>
+</html>
+{% endblock %}

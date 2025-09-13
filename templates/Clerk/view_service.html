@@ -1,0 +1,33 @@
+{% extends "Clerk/indexclerk.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Service Name</th>
+      <th scope="col">Service Information</th>
+      <th scope="col">Validity&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+      <th scope="col">Verification Type&nbsp;</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.servicenames }}</td>
+      <td>{{ i.serviceinfo }}</td>
+      <td>{{ i.validity }}</td>
+      <td>{{ i.verificationtype }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

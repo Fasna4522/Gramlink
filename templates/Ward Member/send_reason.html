@@ -1,0 +1,27 @@
+{% extends "Ward Member/indexwardmember.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form method="post" action="/secretary_reason_post/{{ id }}">
+    <table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="row">Reason&nbsp;</th>
+      <td>
+        <textarea name="textarea" id="textarea" class="form-control"></textarea></td>
+    </tr>
+    <tr>
+     
+       <td colspan= "2"><div align=center><input type="submit" value="Send" name="send" class="btn btn-info"></div>
+    </tr>
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

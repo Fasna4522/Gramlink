@@ -1,0 +1,34 @@
+{% extends "Ward Member/indexwardmember.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body>
+	<form><table width="200" border="1"  class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">&nbsp;SNO</th>
+      <th scope="col">User name&nbsp;</th>
+      <th scope="col">&nbsp;Phone No</th>
+      <th scope="col">&nbsp;Email</th>
+      <th scope="col">Chat</th>
+    </tr>
+    {% for i  in data %}
+    <tr>
+      <td>&nbsp;{{ forloop.counter }}</td>
+      <td>&nbsp;{{ i.name }}</td>
+      <td>&nbsp;{{ i.phno }}</td>
+      <td>&nbsp;{{ i.email }}</td>
+      <td>&nbsp;<a href="/chatt/{{ i.id }}#home" class="btn btn-info">Chat</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "Clerk/indexclerk.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body><form><table width="200" border="1" class="table table-hover">
+  <tbody>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Application</th>
+      <th scope="col">Username&nbsp;</th>
+      <th scope="col">User proof&nbsp;</th>
+      <th scope="col">Ward No.&nbsp;</th>
+      <th scope="col">Address&nbsp;</th>
+      <th scope="col">Email&nbsp;</th>
+      <th scope="col">Phon No.&nbsp;&nbsp;</th>
+
+      <th scope="col">Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</th>
+        <th scope="col">Reason</th>
+    
+    </tr>
+    {% for i in data %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ i.SERVICE.servicenames }}</td>
+      <td>{{ i.USER.name }}</td>
+      <td><img src="{{ i.USER.proof }}" width="100" height="100"></td>
+      <td>{{ i.USER.wardno }}</td>
+      <td>{{i.USER.place}},{{ i.USER.housename }},{{ i.USER.postoffice }},{{ i.USER.pincode }}</td>
+      <td>{{ i.USER.email }}</td>
+      <td>{{ i.USER.phno }}</td>
+
+      <td>{{ i.date }}</td>
+    <td>{{ i.status }}</td>
+     
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}

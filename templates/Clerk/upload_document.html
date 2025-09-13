@@ -1,0 +1,28 @@
+{% extends "Clerk/indexclerk.html" %}
+{% block body %}
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Untitled Document</title>
+</head>
+
+<body>
+<form method="post" action="/uploaddoc_post/{{ id }}" enctype="multipart/form-data">
+    <table width="200" border="1" class="table table-hover" >
+  <tbody>
+    <tr>
+      <th scope="row">Choose File:&nbsp;</th>
+      <td>
+        <input type="file" name="fileField1" class="form-control" required accept="application/pdf"></td>
+    </tr>
+    <tr>
+      
+      <td colspan="2"><div align="center"><input type="submit" value="Upload" class="btn btn-info"></div></td>
+    </tr>
+  </tbody>
+</table>
+</form>
+</body>
+</html>
+{% endblock %}
